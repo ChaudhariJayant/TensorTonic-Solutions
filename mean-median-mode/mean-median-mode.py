@@ -13,9 +13,7 @@ def mean_median_mode(x: list) -> dict:
     
     counts = Counter(x)
     max_c  = max(counts.values())
-  
-    modes = [ val  for val, count in counts.items() if count == max_c ]
-    # modes.sort()
-    res["mode"] = modes[0]
+    
+    res["mode"] = min([ val  for val, count in counts.items() if count == max_c ])
     return res
     pass
